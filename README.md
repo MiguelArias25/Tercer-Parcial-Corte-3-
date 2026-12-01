@@ -1,4 +1,8 @@
-# NORWICH · Tecnología sin límites
+# Parcial-tercer-corte
+
+Página web de inventarios.
+
+## NORWICH · Tecnología sin límites
 
 Proyecto final de **Programación Web – Proyecto Corte 3**, Tecnología en Desarrollo de Sistemas Informáticos, Unidades Tecnológicas de Santander (UTS).
 
