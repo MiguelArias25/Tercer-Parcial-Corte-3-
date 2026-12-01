@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Norwich: tecnología, computadores y repuestos.">
+    <meta name="theme-color" content="#090c12">
+    <title>Norwich | Tecnología que te mueve</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/styles.css">
+  </head>
+  <body>
+    <div id="auth-screen" class="auth-screen">
+      <section class="auth-brand">
+        <a class="brand-lockup" href="/" aria-label="Norwich inicio">
+          <span class="brand-mark">N</span><span>NORWICH<span class="brand-period">.</span></span>
+        </a>
+        <div class="auth-brand-copy">
+          <p class="eyebrow">TECNOLOGÍA SIN LÍMITES</p>
+          <h1>El siguiente nivel<br>empieza aquí<span class="brand-period">.</span></h1>
+          <p>Tu centro de tecnología, repuestos e inventario en un solo lugar.</p>
+        </div>
+        <span class="auth-orbit auth-orbit-one"></span><span class="auth-orbit auth-orbit-two"></span>
+        <p class="auth-footnote">UTS · Tecnología en Desarrollo de Sistemas Informáticos</p>
+      </section>
+      <section class="auth-panel">Norwich2026!
+        <div class="auth-form-wrap">
+          <div class="mobile-brand brand-lockup"><span class="brand-mark">N</span><span>NORWICH<span class="brand-period">.</span></span></div>
+          <div id="auth-form-content"></div>
+        </div>
+      </section>
+    </div>
+
+    <div id="app-screen" class="app-screen d-none">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand-lockup sidebar-brand" href="#" data-nav="home">
+          <span class="brand-mark">N</span><span>NORWICH<span class="brand-period">.</span></span>
+        </a>
+        <div class="sidebar-label">MENÚ PRINCIPAL</div>
+        <nav class="side-nav" aria-label="Menú principal">
+          <a href="#home" class="nav-link active" data-nav="home"><span class="nav-icon">⌂</span>Inicio</a>
+          <a href="#api" class="nav-link" data-nav="api"><span class="nav-icon">⌘</span>APIREST</a>
+          <a href="#articles" class="nav-link" data-nav="articles"><span class="nav-icon">▤</span>Artículos</a>
+          <a href="#inventory" class="nav-link" data-nav="inventory"><span class="nav-icon">▦</span>Inventario</a>
+          <a href="#orders" class="nav-link" data-nav="orders"><span class="nav-icon">🛒</span>Pedidos</a>
+          <a href="#tracking" class="nav-link" data-nav="tracking"><span class="nav-icon">⌖</span>Seguimiento</a>
+          <a href="#settings" class="nav-link admin-only d-none" data-nav="settings"><span class="nav-icon">⚙</span>Configuración</a>
+          <a href="#password" class="nav-link" data-nav="password"><span class="nav-icon">◈</span>Contraseña</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="sidebar-support"><span class="status-dot"></span><div><strong>Sistema operativo</strong><small>API conectada</small></div></div>
+          <button type="button" class="nav-link logout-button" id="logout-button"><span class="nav-icon">↪</span>Salir</button>
+          <p class="sidebar-version">NORWICH · PROYECTO CORTE 3</p>
+        </div>
+      </aside>
+
+      <div class="main-shell">
+        <header class="topbar">
+          <button type="button" class="mobile-menu" id="mobile-menu" aria-label="Abrir menú">☰</button>
+          <div class="breadcrumb-label"><span>Norwich</span><span class="breadcrumb-slash">/</span><strong id="current-section">Inicio</strong></div>
+          <div class="topbar-right">
+            <div class="clock-block"><span class="clock-label">FECHA Y HORA</span><time id="current-datetime"></time></div>
+            <div class="user-chip"><span class="avatar" id="user-avatar">N</span><span class="user-chip-text"><strong id="header-user-name"></strong><small id="header-user-email"></small><small id="header-user-role"></small></span></div>
+          </div>
+        </header>
+
+        <main class="content-area">
+          <section class="view-section active" id="view-home">
+            <div class="welcome-row">
+              <div><p class="eyebrow">PANEL DE CONTROL</p><h1>Hola, <span id="welcome-name">equipo</span><span class="brand-period">.</span></h1><p class="muted-copy">Todo lo que necesitas para gestionar Norwich, en un solo lugar.</p></div>
+              <div class="welcome-badge"><span class="status-dot"></span> INVENTARIO EN TIEMPO REAL</div>
+            </div>
+            <div class="stats-grid">
+              <article class="stat-card"><span class="stat-icon cyan">▦</span><span class="stat-label">REFERENCIAS</span><strong id="stat-items">—</strong><small>Productos registrados</small></article>
+              <article class="stat-card"><span class="stat-icon violet">▣</span><span class="stat-label">COMPUTADORES</span><strong id="stat-computers">—</strong><small>Equipos en catálogo</small></article>
+              <article class="stat-card"><span class="stat-icon amber">⌁</span><span class="stat-label">REPUESTOS</span><strong id="stat-parts">—</strong><small>Piezas disponibles</small></article>
+              <article class="stat-card"><span class="stat-icon green">◉</span><span class="stat-label">UNIDADES</span><strong id="stat-stock">—</strong><small>Unidades en existencias</small></article>
+            </div>
+            <div class="home-grid">
+              <section class="panel-card inventory-preview">
+                <div class="panel-heading"><div><p class="eyebrow">ACTIVIDAD</p><h2>Artículos recientes</h2></div><button class="text-button" type="button" data-nav="inventory">Ver inventario <span>→</span></button></div>
+                <div class="table-responsive"><table class="table norwich-table"><thead><tr><th>ARTÍCULO</th><th>CATEGORÍA</th><th>PRECIO</th><th>STOCK</th></tr></thead><tbody id="recent-items-body"></tbody></table></div>
+              </section>
+              <aside class="panel-card quick-card"><span class="quick-orb"></span><p class="eyebrow">NORWICH INSIGHT</p><h2>La tecnología<br>no se detiene.</h2><p>Gestiona tus equipos y componentes con información clara y siempre actualizada.</p><button class="button-outline" type="button" data-nav="articles">Explorar artículos <span>↗</span></button></aside>
+            </div>
+          </section>
+
+          <section class="view-section" id="view-inventory">
+            <div class="page-heading"><div><p class="eyebrow">CATÁLOGO NORWICH</p><h1>Inventario<span class="brand-period">.</span></h1><p class="muted-copy">Consulta equipos y repuestos del catálogo.</p></div><button id="add-item-button" class="btn btn-neon admin-only d-none" type="button">＋ Nuevo artículo</button></div>
+            <section class="panel-card">
+              <div class="filter-row"><label class="search-field"><span>⌕</span><input id="inventory-search" type="search" placeholder="Buscar por nombre, SKU o marca..." autocomplete="off"></label><select id="category-filter" class="form-select filter-select" aria-label="Filtrar por categoría"><option value="">Todas las categorías</option><option>Computadora</option><option>Repuesto</option></select><span class="result-count" id="inventory-count"></span></div>
+              <div class="table-responsive"><table class="table norwich-table"><thead><tr><th>ARTÍCULO / SKU</th><th>CATEGORÍA</th><th>MARCA</th><th>PRECIO</th><th>STOCK</th><th>ESTADO</th><th class="admin-only d-none">ACCIONES</th></tr></thead><tbody id="inventory-body"></tbody></table></div>
+            </section>
+          </section>
+
+          <section class="view-section" id="view-orders">
+            <div class="page-heading"><div><p class="eyebrow">SOLICITUD DE PRODUCTOS</p><h1>Pedidos<span class="brand-period">.</span></h1><p class="muted-copy">Elige productos disponibles y revisa las cantidades antes de enviar tu solicitud.</p></div></div>
+            <div class="order-summary">
+              <article class="order-stat"><span>UNIDADES DISPONIBLES</span><strong id="order-available-count">0</strong><small>En el catálogo activo</small></article>
+              <article class="order-stat"><span>UNIDADES SOLICITADAS</span><strong id="order-requested-count">0</strong><small id="order-product-count">0 productos</small></article>
+            </div>
+            <div class="order-layout">
+              <section class="panel-card">
+                <div class="panel-heading"><div><p class="eyebrow">CATÁLOGO</p><h2>Productos disponibles</h2></div></div>
+                <div class="filter-row">
+                  <label class="search-field"><span>⌕</span><input id="order-search" type="search" placeholder="Buscar por nombre, SKU o marca..." autocomplete="off"></label>
+                  <select id="order-category-filter" class="form-select filter-select" aria-label="Filtrar productos por categoría"><option value="">Todas las categorías</option><option>Computadora</option><option>Repuesto</option></select>
+                </div>
+                <div id="order-catalog" class="order-catalog"></div>
+              </section>
+              <aside class="panel-card order-cart">
+                <div class="panel-heading"><div><p class="eyebrow">RESUMEN</p><h2>Tu solicitud</h2></div></div>
+                <div id="order-cart-items" class="order-cart-items"><p class="empty-cell">Aún no agregas productos.</p></div>
+                <button id="submit-order-button" class="btn btn-neon order-submit" type="button" disabled>Enviar solicitud</button>
+                <p class="order-note">Al confirmar el pedido, las unidades solicitadas se descuentan del inventario disponible.</p>
+              </aside>
+            </div>
+            <section class="panel-card admin-only d-none received-orders">
+              <div class="panel-heading"><div><p class="eyebrow">BANDEJA DE ENTRADA</p><h2>Pedidos recibidos</h2></div><span id="received-orders-count" class="result-count"></span></div>
+              <div class="table-responsive"><table class="table norwich-table"><thead><tr><th>PEDIDO / CLIENTE</th><th>PRODUCTOS</th><th>UNIDADES</th><th>TOTAL</th><th>ESTADO</th><th>FECHA</th></tr></thead><tbody id="received-orders-body"></tbody></table></div>
+            </section>
+          </section>
+
+          <section class="view-section" id="view-tracking">
+            <div class="page-heading"><div><p class="eyebrow">ESTADO DE TU SOLICITUD</p><h1>Seguimiento<span class="brand-period">.</span></h1><p class="muted-copy">Pega el número completo de solicitud y consulta los productos y el estado del pedido.</p></div></div>
+            <section class="panel-card tracking-card">
+              <form id="tracking-form" class="tracking-form">
+                <label class="form-label">Número de solicitud<input id="tracking-number" class="form-control" type="text" maxlength="25" autocomplete="off" placeholder="Pega aquí el número de solicitud" required></label>
+                <button class="btn btn-neon" type="submit">Consultar pedido</button>
+              </form>
+              <p id="tracking-feedback" class="tracking-feedback" role="status">El estado se actualizará automáticamente cada 10 segundos mientras consultes el pedido.</p>
+            </section>
+          </section>
+
+          <section class="view-section" id="view-api">
+            <div class="page-heading"><div><p class="eyebrow">INTEGRACIÓN DE SERVICIOS</p><h1>API REST<span class="brand-period">.</span></h1><p class="muted-copy">Consumo de la API REST propia de Norwich mediante Fetch API.</p></div><span class="api-status"><span class="status-dot"></span> SERVICIO DISPONIBLE</span></div>
+            <div class="api-intro panel-card"><div class="api-symbol">{ }</div><div><p class="eyebrow">API NORWICH · V1</p><h2>Datos desde nuestro servicio</h2><p>Esta sección consulta el endpoint <code>GET /api/articles</code>. La misma API ofrece autenticación, artículos, usuarios e inventario con operaciones REST.</p></div><button id="refresh-api-button" class="btn btn-neon" type="button">↻ Consultar API</button></div>
+            <div class="api-result-heading"><div><p class="eyebrow">RESPUESTA DEL SERVIDOR</p><h2>Artículos de tecnología</h2></div><span id="api-response-meta" class="response-meta">Aún sin consultar</span></div>
+            <div id="api-articles" class="article-grid"></div>
+          </section>
+
+          <section class="view-section" id="view-articles">
+            <div class="page-heading"><div><p class="eyebrow">NOVEDADES Y RECOMENDACIONES</p><h1>Artículos<span class="brand-period">.</span></h1><p class="muted-copy">Guías para elegir, cuidar y actualizar tu equipo.</p></div></div>
+            <div id="articles-list" class="article-grid"></div>
+          </section>
+
+          <section class="view-section" id="view-settings">
+            <div class="page-heading"><div><p class="eyebrow">ADMINISTRACIÓN</p><h1>Configuración<span class="brand-period">.</span></h1><p class="muted-copy">Gestiona las cuentas y perfiles de acceso.</p></div><button id="add-user-button" class="btn btn-neon" type="button">＋ Nuevo usuario</button></div>
+            <div class="notice-card"><span>ⓘ</span><p>Las cuentas nuevas se crean con el rol <strong>usuario global</strong>. Solo un administrador puede asignar o cambiar perfiles.</p></div>
+            <section class="panel-card"><div class="table-responsive"><table class="table norwich-table"><thead><tr><th>USUARIO</th><th>CORREO</th><th>ROL</th><th>CREADO</th><th>ACCIONES</th></tr></thead><tbody id="users-body"></tbody></table></div></section>
+          </section>
+
+          <section class="view-section" id="view-password">
+            <div class="page-heading"><div><p class="eyebrow">SEGURIDAD DE LA CUENTA</p><h1>Contraseña<span class="brand-period">.</span></h1><p class="muted-copy">Actualiza tu clave de acceso periódicamente.</p></div></div>
+            <section class="panel-card password-card"><div class="password-icon">◈</div><div><h2>Cambiar contraseña</h2><p class="muted-copy">Confirma tu contraseña actual y elige una nueva clave de mínimo 8 caracteres.</p></div><form id="password-form" class="password-form"><label class="form-label">Contraseña actual<input class="form-control" type="password" name="currentPassword" autocomplete="current-password" required></label><label class="form-label">Nueva contraseña<input class="form-control" type="password" name="newPassword" minlength="8" autocomplete="new-password" required></label><label class="form-label">Confirmar nueva contraseña<input class="form-control" type="password" name="confirmPassword" minlength="8" autocomplete="new-password" required></label><button class="btn btn-neon" type="submit">Guardar contraseña</button></form></section>
+          </section>
+        </main>
+        <footer class="app-footer"><span>© <span id="footer-year"></span> NORWICH</span><span>Proyecto académico · UTS</span></footer>
+      </div>
+      <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    </div>
+
+    <dialog class="app-dialog" id="item-dialog">
+      <form id="item-form" method="dialog" class="dialog-content">
+        <div class="dialog-heading"><div><p class="eyebrow">CATÁLOGO NORWICH</p><h2 id="item-dialog-title">Nuevo artículo</h2></div><button type="button" class="dialog-close" data-close-dialog="item-dialog" aria-label="Cerrar">×</button></div>
+        <input type="hidden" name="id">
+        <div class="form-grid">
+          <label class="form-label">Nombre del artículo<input class="form-control" name="name" maxlength="100" required></label>
+          <label class="form-label">Código / SKU<input class="form-control" name="sku" maxlength="32" required></label>
+          <label class="form-label">Categoría<select class="form-select" name="category" required><option value="">Selecciona</option><option>Computadora</option><option>Repuesto</option></select></label>
+          <label class="form-label">Marca<input class="form-control" name="brand" maxlength="60" required></label>
+          <label class="form-label">Precio (COP)<input class="form-control" name="price" type="number" min="0" step="100" required></label>
+          <label class="form-label">Stock<input class="form-control" name="stock" type="number" min="0" step="1" required></label>
+          <label class="form-label form-span-two">Estado<select class="form-select" name="status"><option>Activo</option><option>Inactivo</option></select></label>
+        </div>
+        <div class="dialog-actions"><button type="button" class="btn btn-quiet" data-close-dialog="item-dialog">Cancelar</button><button type="submit" class="btn btn-neon">Guardar artículo</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="app-dialog" id="user-dialog">
+      <form id="user-form" method="dialog" class="dialog-content">
+        <div class="dialog-heading"><div><p class="eyebrow">GESTIÓN DE ACCESOS</p><h2 id="user-dialog-title">Nuevo usuario</h2></div><button type="button" class="dialog-close" data-close-dialog="user-dialog" aria-label="Cerrar">×</button></div>
+        <input type="hidden" name="id">
+        <label class="form-label">Nombre completo<input class="form-control" name="name" maxlength="80" required></label>
+        <label class="form-label">Correo electrónico<input class="form-control" type="email" name="email" maxlength="120" required></label>
+        <label class="form-label user-password-field">Contraseña temporal<input class="form-control" type="password" name="password" minlength="8" autocomplete="new-password"><small class="form-hint">Mínimo 8 caracteres. El usuario podrá cambiarla al ingresar.</small></label>
+        <label class="form-label">Perfil<select class="form-select" name="role"><option value="usuario global">Usuario global</option><option value="administrador">Administrador</option></select></label>
+        <div class="dialog-actions"><button type="button" class="btn btn-quiet" data-close-dialog="user-dialog">Cancelar</button><button type="submit" class="btn btn-neon">Guardar usuario</button></div>
+      </form>
+    </dialog>
+    <dialog class="app-dialog tracking-dialog" id="tracking-dialog">
+      <div class="dialog-content">
+        <div class="dialog-heading"><div><p class="eyebrow">DETALLE DE SOLICITUD</p><h2>Seguimiento del pedido</h2></div><button type="button" class="dialog-close" data-close-dialog="tracking-dialog" aria-label="Cerrar">×</button></div>
+        <div id="tracking-result"></div>
+      </div>
+    </dialog>
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="/assets/js/app.js"></script>
+  </body>
+</html>
